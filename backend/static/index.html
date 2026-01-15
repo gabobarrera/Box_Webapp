@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cajón Designer V1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Cajón Designer V1</h1>
+
+  <form id="cajonForm">
+    <label>Volumen neto (L)
+      <input type="number" step="0.1" name="net_volume_l" value="13">
+    </label>
+
+    <label>Desplazamiento driver (L)
+      <input type="number" step="0.1" name="driver_displacement_l" value="1.1">
+    </label>
+
+    <label>Desplazamiento refuerzo (L)
+      <input type="number" step="0.1" name="bracing_displacement_l" value="0.4">
+    </label>
+
+    <label>Espesor material (mm)
+      <input type="number" name="material_thickness_mm" value="15">
+    </label>
+
+    <label>Configuración
+      <select name="configuration">
+        <option value="frontal">Frontal</option>
+        <option value="down_firing">Down-Firing</option>
+      </select>
+    </label>
+
+    <label>
+      <input type="checkbox" name="double_front">
+      Frente doble
+    </label>
+    <label>Driver
+  <select id="driverSelect" onchange="applyPreset()">
+    <option value="">Personalizado</option>
+    <option value="CTC_807">Pervoi CTC-807 (8")</option>
+    <option value="PLPW8D">Pyle PLPW8D (8")</option>
+  </select>
+</label>
+<label>Material
+  <select id="materialSelect" onchange="applyMaterial()"></select>
+</label>
+
+    <button type="button" onclick="exportPDF()">Descargar PDF</button>
+    <button type="button" onclick="exportDXF()">Descargar DXF</button>
+    <button type="button" onclick="exportProject()">
+  Guardar Proyecto
+</button>
+<section class="examples">
+  <h2>Ejemplo de salida</h2>
+
+  <div class="example-grid">
+    <div class="example-card">
+      <h3>Plano técnico 2D</h3>
+      <img src="img/1765386593547.jpg" alt="Plano técnico 2D">
+      <p>Plano acotado real, listo para taller</p>
+    </div>
+
+    <div class="example-card">
+      <h3>Render 3D</h3>
+      <h3>Vista 3D interactiva</h3>
+<canvas id="viewer3d"></canvas>
+      <img src="img/1765100171937.jpg" alt="Render 3D del cajón">
+      <p>Vista 3D por panel / explosión</p>
+    </div>
+  </div>
+</section>
+<section class="viewer">
+  <h2>Vista 3D interactiva</h2>
+
+  <div class="viewer-controls">
+    <button onclick="setAssembled()">Armado</button>
+    <button onclick="setExploded()">Explosión</button>
+    <button onclick="toggleSection()">Sección</button>
+  </div>
+
+  <canvas id="viewer3d"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158/examples/js/controls/OrbitControls.js"></script>
+<script src="viewer3d.js"></script>
+  </form>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
